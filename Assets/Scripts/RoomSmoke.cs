@@ -30,13 +30,38 @@ public class RoomSmoke : MonoBehaviour
     [Tooltip("Head Y (world height) at or above which the smoke is at full density — i.e. standing.")]
     [SerializeField] float fullAboveY = 1.3f;
 
+    [Header("Smoke exposure outcome")]
+    [Tooltip("Visible fog density at which prolonged exposure becomes dangerous.")]
+    [SerializeField, Min(0.01f)] float failureSmokeDensity = 0.18f;
+    [Tooltip("Continuous seconds in dangerous smoke before the scenario fails.")]
+    [SerializeField, Min(1f)] float maxSmokeExposureSeconds = 12f;
+    [Tooltip("How quickly the wrist health meter recovers after leaving dangerous smoke.")]
+    [SerializeField, Min(0f)] float smokeHealthRecoveryPerSecond = 0.12f;
+
+    [Header("Flame exposure")]
+    [Tooltip("The player's health loss per second while their body is inside an active flame.")]
+    [SerializeField, Min(0f)] float fireHealthLossPerSecond = 0.35f;
+    [Tooltip("Approximate distance from the camera down to the player's torso for flame contact checks.")]
+    [SerializeField, Min(0f)] float fireBodyOffsetBelowHead = 0.9f;
+
+    [Header("Two-zone smoke layer")]
+    [Tooltip("Approximate ceiling height where the smoke layer begins before it descends.")]
+    [SerializeField] float smokeLayerCeilingY = 2.6f;
+
     // Fired once when the smoke first builds up enough to hurt visibility, so the
     // wrist menu can tell the player to duck.
     public static event Action smokeThick;
 
     private int activeFires = 0;
     private float currentDensity = 0f;
+    private float smokeInterfaceY;
     private bool announcedThick = false;
+    private float smokeExposureTime;
+    private float health = 1f;
+    private Fire[] sceneFires = Array.Empty<Fire>();
+    private float nextFireSearchTime;
+
+    public float Health => health;
 
     // Original scene fog settings, restored on destroy so we never leave the
     // project's lighting in a changed state.
@@ -51,6 +76,10 @@ public class RoomSmoke : MonoBehaviour
         savedFogColor = RenderSettings.fogColor;
         savedFogMode = RenderSettings.fogMode;
         savedFogDensity = RenderSettings.fogDensity;
+
+        SmokeHealthWristDisplay display = GetComponent<SmokeHealthWristDisplay>();
+        if (!display) display = gameObject.AddComponent<SmokeHealthWristDisplay>();
+        display.Initialize(this);
     }
 
     private void Start()
@@ -63,6 +92,7 @@ public class RoomSmoke : MonoBehaviour
         if (!playerHead && Camera.main) playerHead = Camera.main.transform;
 
         // Start with no smoke; we turn fog on the moment a fire ignites.
+        smokeInterfaceY = smokeLayerCeilingY;
         RenderSettings.fog = false;
         RenderSettings.fogMode = fogMode;
         RenderSettings.fogColor = smokeColor;
@@ -84,6 +114,15 @@ public class RoomSmoke : MonoBehaviour
             currentDensity = Mathf.MoveTowards(currentDensity, target, rate * Time.deltaTime);
         }
 
+        // Two-zone approximation: smoke occupies the upper zone and its lower
+        // interface descends while fires burn, then rises as the room clears.
+        float targetInterface = activeFires > 0 ? clearBelowY : smokeLayerCeilingY;
+        float interfaceDuration = activeFires > 0 ? buildUpTime : clearTime;
+        float interfaceRate = Mathf.Abs(smokeLayerCeilingY - clearBelowY) /
+                              Mathf.Max(interfaceDuration, 0.01f);
+        smokeInterfaceY = Mathf.MoveTowards(smokeInterfaceY, targetInterface,
+                                            interfaceRate * Time.deltaTime);
+
         // Notify the wrist menu once, when the smoke is halfway to full.
         if (!announcedThick && currentDensity >= maxDensity * 0.5f)
         {
@@ -100,19 +139,60 @@ public class RoomSmoke : MonoBehaviour
         float visibleDensity = currentDensity * HeightFactor();
         RenderSettings.fogDensity = visibleDensity;
         RenderSettings.fog = visibleDensity > 0f;
+
+        bool inDangerousSmoke = activeFires > 0 && visibleDensity >= failureSmokeDensity &&
+                                (SimulationStatus.Instance == null || !SimulationStatus.Instance.IsFinished);
+        bool inFlame = playerHead && IsPlayerInFlame();
+        if (inDangerousSmoke || inFlame)
+        {
+            if (inDangerousSmoke)
+            {
+                smokeExposureTime += Time.deltaTime;
+                health = Mathf.Max(0f, health - Time.deltaTime / maxSmokeExposureSeconds);
+            }
+
+            if (inFlame)
+                health = Mathf.Max(0f, health - fireHealthLossPerSecond * Time.deltaTime);
+
+            bool smokeExposureExpired = inDangerousSmoke && smokeExposureTime >= maxSmokeExposureSeconds;
+            if (smokeExposureExpired || health <= 0f)
+                SimulationStatus.FailCurrentGame(inFlame
+                    ? SimulationStatus.FireFailureMessage
+                    : SimulationStatus.SmokeFailureMessage);
+        }
+        else
+        {
+            // Leaving the smoke or ducking below the smoke layer resets the
+            // continuous exposure interval.
+            smokeExposureTime = 0f;
+            health = Mathf.MoveTowards(health, 1f,
+                smokeHealthRecoveryPerSecond * Time.deltaTime);
+        }
     }
 
-    // 1 when the head is at/above the smoke layer, 0 when ducked at/below the
-    // clear line, smoothly blended in between.
+    private bool IsPlayerInFlame()
+    {
+        if (Time.time >= nextFireSearchTime)
+        {
+            sceneFires = FindObjectsByType<Fire>(FindObjectsSortMode.None);
+            nextFireSearchTime = Time.time + 0.2f;
+        }
+
+        Vector3 bodyPoint = playerHead.position - Vector3.up * fireBodyOffsetBelowHead;
+        foreach (Fire fire in sceneFires)
+            if (fire && fire.IsPointInsideFlame(bodyPoint)) return true;
+
+        return false;
+    }
+
+    // 1 when the head is above the descending smoke interface, 0 below it.
     private float HeightFactor()
     {
         if (!playerHead) return 1f;
 
-        float y = playerHead.position.y;
-        if (y >= fullAboveY) return 1f;
-        if (y <= clearBelowY) return 0f;
-
-        float t = Mathf.InverseLerp(clearBelowY, fullAboveY, y);
+        float transitionHeight = Mathf.Max(fullAboveY - clearBelowY, 0.1f);
+        float t = Mathf.InverseLerp(smokeInterfaceY - transitionHeight,
+                                    smokeInterfaceY, playerHead.position.y);
         return Mathf.SmoothStep(0f, 1f, t);
     }
 

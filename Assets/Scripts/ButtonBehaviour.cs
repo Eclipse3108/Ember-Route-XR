@@ -8,6 +8,12 @@ public class ButtonBehaviour : MonoBehaviour
 
     public void SwitchScenes(string sceneName) => SceneManager.LoadScene(sceneName);
 
+    public void RestartCurrentScene()
+    {
+        Time.timeScale = 1f;
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+    }
+
     // Guided mode: show every hint/marker/warning, then start the sim.
     public void StartGuided(string sceneName)
     {

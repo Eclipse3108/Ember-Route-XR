@@ -14,16 +14,16 @@ OcclusionCullingSettings:
 RenderSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 10
-  m_Fog: 0
+  m_Fog: 1
   m_FogColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
   m_FogMode: 3
-  m_FogDensity: 0.154
+  m_FogDensity: 0
   m_LinearFogStart: 0
   m_LinearFogEnd: 300
   m_AmbientSkyColor: {r: 0.212, g: 0.227, b: 0.259, a: 1}
   m_AmbientEquatorColor: {r: 0.114, g: 0.125, b: 0.133, a: 1}
   m_AmbientGroundColor: {r: 0.047, g: 0.043, b: 0.035, a: 1}
-  m_AmbientIntensity: 1
+  m_AmbientIntensity: 0.45
   m_AmbientMode: 0
   m_SubtractiveShadowColor: {r: 0.42, g: 0.478, b: 0.627, a: 1}
   m_SkyboxMaterial: {fileID: 10304, guid: 0000000000000000f000000000000000, type: 0}
@@ -1635,8 +1635,8 @@ Light:
   serializedVersion: 13
   m_Type: 2
   m_Color: {r: 0.69803923, g: 0.61797386, b: 0.5058824, a: 1}
-  m_Intensity: 13.9
-  m_Range: 254.4
+  m_Intensity: 5
+  m_Range: 18
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
   m_CookieSize2D: {x: 10, y: 10}
@@ -2474,8 +2474,8 @@ Light:
   serializedVersion: 13
   m_Type: 2
   m_Color: {r: 0.69803923, g: 0.61797386, b: 0.5058824, a: 1}
-  m_Intensity: 26.48
-  m_Range: 20.12
+  m_Intensity: 8
+  m_Range: 10
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
   m_CookieSize2D: {x: 10, y: 10}
@@ -14194,7 +14194,7 @@ Light:
   serializedVersion: 13
   m_Type: 1
   m_Color: {r: 1, g: 0.8740523, b: 0.8392157, a: 1}
-  m_Intensity: 0.92
+  m_Intensity: 0.22
   m_Range: 10
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.802082
@@ -15286,8 +15286,8 @@ Light:
   serializedVersion: 13
   m_Type: 2
   m_Color: {r: 0.69803923, g: 0.61797386, b: 0.5058824, a: 1}
-  m_Intensity: 10.08
-  m_Range: 20.12
+  m_Intensity: 4
+  m_Range: 12
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
   m_CookieSize2D: {x: 10, y: 10}
@@ -16671,7 +16671,7 @@ GameObject:
   - component: {fileID: 616609329}
   - component: {fileID: 616609330}
   m_Layer: 0
-  m_Name: DoorCollider
+  m_Name: DoorCollider_NO_EXIT
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -20407,8 +20407,8 @@ Light:
   serializedVersion: 13
   m_Type: 2
   m_Color: {r: 0.69803923, g: 0.61797386, b: 0.5058824, a: 1}
-  m_Intensity: 14
-  m_Range: 254.4
+  m_Intensity: 5
+  m_Range: 18
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
   m_CookieSize2D: {x: 10, y: 10}
@@ -20752,7 +20752,7 @@ MonoBehaviour:
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 0
-  m_ActiveFontFeatures: 6e72656b
+  m_ActiveFontFeatures: 6e72656bu
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
   m_isRichText: 1
@@ -21389,7 +21389,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8670412249151170899, guid: 82e00a6f924ce0c408f3f24c47469a0c, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.03
+      value: 0.266
       objectReference: {fileID: 0}
     - target: {fileID: 8670412249151170899, guid: 82e00a6f924ce0c408f3f24c47469a0c, type: 3}
       propertyPath: m_LocalPosition.z
@@ -23351,6 +23351,7 @@ GameObject:
   m_Component:
   - component: {fileID: 801173039}
   - component: {fileID: 801173038}
+  - component: {fileID: 801173040}
   m_Layer: 0
   m_Name: EventSystem
   m_TagString: Untagged
@@ -23373,6 +23374,34 @@ MonoBehaviour:
   m_FirstSelected: {fileID: 0}
   m_sendNavigationEvents: 1
   m_DragThreshold: 10
+--- !u!114 &801173040
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 801173036}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ab68ce6587aab0146b8dabefbd806791, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_SendPointerHoverToParent: 1
+  m_ClickSpeed: 0.3
+  m_MoveDeadzone: 0.6
+  m_RepeatDelay: 0.5
+  m_RepeatRate: 0.1
+  m_TrackedDeviceDragThresholdMultiplier: 1.4
+  m_MaxTrackedDeviceRaycastDistance: 1000
+  m_EnableXRInput: 1
+  m_EnableMouseInput: 0
+  m_EnableTouchInput: 0
+  m_EnableGamepadInput: 0
+  m_EnableJoystickInput: 0
+  m_HorizontalAxis: Horizontal
+  m_VerticalAxis: Vertical
+  m_SubmitButton: Submit
+  m_CancelButton: Cancel
 --- !u!4 &801173039
 Transform:
   m_ObjectHideFlags: 0
@@ -27543,8 +27572,8 @@ Light:
   serializedVersion: 13
   m_Type: 2
   m_Color: {r: 0.69803923, g: 0.61797386, b: 0.5058824, a: 1}
-  m_Intensity: 13.9
-  m_Range: 254.4
+  m_Intensity: 5
+  m_Range: 18
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
   m_CookieSize2D: {x: 10, y: 10}
@@ -36494,6 +36523,12 @@ MonoBehaviour:
   playerHead: {fileID: 0}
   clearBelowY: 0.8
   fullAboveY: 1.2
+  failureSmokeDensity: 0.18
+  maxSmokeExposureSeconds: 12
+  smokeHealthRecoveryPerSecond: 0.12
+  fireHealthLossPerSecond: 0.35
+  fireBodyOffsetBelowHead: 0.9
+  smokeLayerCeilingY: 2.6
 --- !u!4 &1242318237
 Transform:
   m_ObjectHideFlags: 0
@@ -43610,6 +43645,7 @@ MonoBehaviour:
   - {fileID: 888591522}
   - {fileID: 1856716586}
   numberOfFires: 1
+  autoDiscoverFuel: 1
 --- !u!4 &1443875973
 Transform:
   m_ObjectHideFlags: 0
@@ -44125,8 +44161,8 @@ Light:
   serializedVersion: 13
   m_Type: 2
   m_Color: {r: 0.69803923, g: 0.61797386, b: 0.5058824, a: 1}
-  m_Intensity: 10.08
-  m_Range: 20.12
+  m_Intensity: 4
+  m_Range: 12
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
   m_CookieSize2D: {x: 10, y: 10}
@@ -55083,6 +55119,7 @@ Transform:
   - {fileID: 782834743}
   - {fileID: 1519490409}
   - {fileID: 722496839}
+  - {fileID: 7000000002}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1854219824
@@ -59822,6 +59859,7 @@ MonoBehaviour:
   positionOffset: {x: 0, y: 0, z: 0}
   rotationOffset: {x: 0, y: 0, z: 0}
   grabInteractable: {fileID: 0}
+  lockToControllerForPractice: 0
 --- !u!4 &1981339166
 Transform:
   m_ObjectHideFlags: 0
@@ -65126,6 +65164,51 @@ Light:
   m_LightUnit: 1
   m_LuxAtDistance: 1
   m_EnableSpotReflector: 1
+--- !u!1 &7000000001
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7000000002}
+  - component: {fileID: 7000000003}
+  m_Layer: 0
+  m_Name: EvacuationExit_TRIGGER_DOOR_WITH_EXIT
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7000000002
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7000000001}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: -0.7071068, z: 0, w: 0.7071068}
+  m_LocalPosition: {x: -9.149, y: 5.96, z: 5.354}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1851665195}
+  m_LocalEulerAnglesHint: {x: 0, y: -90, z: 0}
+--- !u!114 &7000000003
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7000000001}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 692d6c25f4494b64b117ed912c56c83a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  triggerSize: {x: 2.8, y: 2.2, z: 0.25}
 --- !u!1001 &293525940776604480
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -65144,7 +65227,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6458412373360108009, guid: cb1e64fa331328647a95f35dd6004ca0, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.36378157
+      value: -0.214
       objectReference: {fileID: 0}
     - target: {fileID: 6458412373360108009, guid: cb1e64fa331328647a95f35dd6004ca0, type: 3}
       propertyPath: m_LocalPosition.z
@@ -65256,7 +65339,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 49984061975169733, guid: 62fc0369ae58e5a4da1db8d6c6051e11, type: 3}
       propertyPath: m_Name
-      value: exitSign
+      value: EXIT_SIGN_DOOR_WITH_EXIT
       objectReference: {fileID: 0}
     - target: {fileID: 49984061975169733, guid: 62fc0369ae58e5a4da1db8d6c6051e11, type: 3}
       propertyPath: m_StaticEditorFlags
@@ -66037,7 +66120,6 @@ MonoBehaviour:
   foamParticles: {fileID: 1848945659}
   extinguisherAudio: {fileID: 8508367971842016820}
   pinPullScript: {fileID: 1941750671}
-  portName: COM6
 --- !u!82 &8508367971842016820 stripped
 AudioSource:
   m_CorrespondingSourceObject: {fileID: 750518760151930960, guid: 5f08143caa8e84441859b0f07990575b, type: 3}

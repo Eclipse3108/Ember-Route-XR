@@ -19,6 +19,9 @@ public class Hand : MonoBehaviour
     private void Awake()
     {
         animator = GetComponent<Animator>();
+        // XR hands are input-driven and must keep animating while the game
+        // simulation is paused (for example after a win/failure state).
+        if (animator) animator.updateMode = AnimatorUpdateMode.UnscaledTime;
         if (!handMesh) GetComponentInChildren<SkinnedMeshRenderer>();
     }
 
@@ -55,24 +58,25 @@ public class Hand : MonoBehaviour
 
     void AnimateHand()
     {
+        float animationDeltaTime = Time.unscaledDeltaTime;
         if(gripCurrent != gripTarget)
         {
-            gripCurrent = Mathf.MoveTowards(gripCurrent, gripTarget, Time.deltaTime * speed);
+            gripCurrent = Mathf.MoveTowards(gripCurrent, gripTarget, animationDeltaTime * speed);
             animator.SetFloat(animatorGripParam, gripCurrent);
         }
         if(triggerCurrent != triggerTarget)
         {
-            triggerCurrent = Mathf.MoveTowards(triggerCurrent, triggerTarget, Time.deltaTime * speed);
+            triggerCurrent = Mathf.MoveTowards(triggerCurrent, triggerTarget, animationDeltaTime * speed);
             animator.SetFloat(animatorTriggerParam, triggerCurrent);
         }
         if (thumbCurrent != thumbTarget)
         {
-            thumbCurrent = Mathf.MoveTowards(thumbCurrent, thumbTarget, Time.deltaTime * speed);
+            thumbCurrent = Mathf.MoveTowards(thumbCurrent, thumbTarget, animationDeltaTime * speed);
             animator.SetFloat(animatorThumbParam, thumbCurrent);
         }
         if (leftGripCurrent != leftGripTarget)
         {
-            leftGripCurrent = Mathf.MoveTowards(leftGripCurrent, leftGripTarget, Time.deltaTime * speed);
+            leftGripCurrent = Mathf.MoveTowards(leftGripCurrent, leftGripTarget, animationDeltaTime * speed);
             animator.SetFloat(animatorLeftGripParam, leftGripCurrent);
         }
     }

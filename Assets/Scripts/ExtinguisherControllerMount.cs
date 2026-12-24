@@ -1,6 +1,7 @@
 using UnityEngine;
 
-// Locks the virtual fire extinguisher onto the right controller for practice mode.
+// Optionally locks the virtual fire extinguisher onto the right controller for
+// practice mode when the player is holding a physical extinguisher.
 //
 // In the real setup the player holds an actual extinguisher with the Arduino
 // sensors (and the right controller) mounted on it. Parenting the virtual model
@@ -26,17 +27,21 @@ public class ExtinguisherControllerMount : MonoBehaviour
     [SerializeField] Vector3 rotationOffset = new Vector3(30f, 0f, 0f);
 
     [Tooltip("Optional: the XR grab interactable on the extinguisher. Disabled in " +
-             "practice mode so the extinguisher can't be dropped.")]
+             "controller-lock mode so the extinguisher can't be dropped.")]
     [SerializeField] Behaviour grabInteractable;
+    [Tooltip("Enable only when using a physical extinguisher that must stay aligned " +
+             "with the right controller. Leave off to pick up and drop the virtual extinguisher.")]
+    [SerializeField] bool lockToControllerForPractice;
+    bool mounted;
 
     void Start()
     {
-        // Do nothing outside of practice mode — Realistic/Guided behave as before.
-        if (!GameSettings.ExtinguisherPractice)
+        // Do nothing unless controller locking is explicitly requested.
+        // With the default setting, the extinguisher remains grabbable and its
+        // dynamic Rigidbody can simulate normally after it is released.
+        if (!GameSettings.ExtinguisherPractice || !lockToControllerForPractice)
         {
-            Debug.Log("ExtinguisherControllerMount: practice mode is OFF — not mounting. " +
-                      "Launch via the Fire Extinguisher Practice button, or temporarily set " +
-                      "GameSettings.ExtinguisherPractice = true to test in the editor.");
+            Debug.Log("ExtinguisherControllerMount: controller lock is off — extinguisher remains grabbable.");
             return;
         }
 
@@ -85,11 +90,12 @@ public class ExtinguisherControllerMount : MonoBehaviour
         extinguisher.SetParent(rightController, worldPositionStays: false);
         extinguisher.localPosition = positionOffset;
         extinguisher.localEulerAngles = rotationOffset;
+        mounted = true;
         
     }
     void Update()
     {
-        if (GameSettings.ExtinguisherPractice && extinguisher != null)
+        if (mounted && GameSettings.ExtinguisherPractice && extinguisher != null)
         {
             extinguisher.localEulerAngles = new Vector3(30f, 0f, 0f);
         }

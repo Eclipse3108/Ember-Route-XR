@@ -18,28 +18,34 @@ EditorUserSettings:
       value: 2550581500
       flags: 0
     RecentlyUsedSceneGuid-0:
-      value: 50050254520150580f5e5c2446770a14424e417f2f7d76687f714567b2b0633e
-      flags: 0
-    RecentlyUsedSceneGuid-1:
       value: 0700575554055059090c597611270a44154f19782e7a7e63757c4f6be7b66068
       flags: 0
-    RecentlyUsedSceneGuid-2:
+    RecentlyUsedSceneGuid-1:
       value: 0753555400075e5d590a0d7315220a441416412f2a2b22312b2a1e62e1b3646e
       flags: 0
-    RecentlyUsedSceneGuid-3:
+    RecentlyUsedSceneGuid-2:
       value: 5a09005655045d5f0c5e59271677084442151b7f78787f31292c4b30b0e1656f
       flags: 0
-    RecentlyUsedSceneGuid-4:
-      value: 020955560757080e5956557441755c4415164e7f2f2b7334282b1b32e3e3376b
-      flags: 0
-    RecentlyUsedSceneGuid-5:
-      value: 07010d0207045c090b0b097245265a44144f1c7f282b73657c7f1c63b4b8603d
-      flags: 0
-    RecentlyUsedSceneGuid-6:
+    RecentlyUsedSceneGuid-3:
       value: 050106575c055f0e5e0d097b15225b44424e1b287e7c76327f2c496bb3b9303a
       flags: 0
-    RecentlyUsedSceneGuid-7:
+    RecentlyUsedSceneGuid-4:
+      value: 07010d0207045c090b0b097245265a44144f1c7f282b73657c7f1c63b4b8603d
+      flags: 0
+    RecentlyUsedSceneGuid-5:
       value: 5357075556030c095a565824117a0b44454e4f78287075637e7f1835bae2673b
+      flags: 0
+    RecentlyUsedSceneGuid-6:
+      value: 020955560757080e5956557441755c4415164e7f2f2b7334282b1b32e3e3376b
+      flags: 0
+    RecentlyUsedSceneGuid-7:
+      value: 555006025c0c5e02590c092612200944424e402e2a2d73317d7a4530b5e5646b
+      flags: 0
+    RecentlyUsedSceneGuid-8:
+      value: 5303515e5c57510b0b0d5527117a0f4415154828757027332f714832b4b9326f
+      flags: 0
+    RecentlyUsedSceneGuid-9:
+      value: 510007515c515a095f5c5f2641265e44404f4b7c7c7971327f7e4f62b2e3606c
       flags: 0
     lightmappingBakingProfile:
       value: 51

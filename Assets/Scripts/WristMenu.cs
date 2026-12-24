@@ -56,6 +56,7 @@ public class WristMenu : MonoBehaviour
         SearchFire.FireFound += FireFoundHint;
         AlarmStatus.alarmPulled += AlarmTriggeredHint;
         SimulationStatus.GameWon += WonGame;
+        SimulationStatus.GameFailed += FailedGame;
         SearchFire.PlanFound += CheckedFloorPlanHint;
         RoomSmoke.smokeThick += DuckDownHint;
         ScoringSystem.ScoreReady += ShowScore;
@@ -71,6 +72,7 @@ public class WristMenu : MonoBehaviour
         SearchFire.FireFound -= FireFoundHint;
         AlarmStatus.alarmPulled -= AlarmTriggeredHint;
         SimulationStatus.GameWon -= WonGame;
+        SimulationStatus.GameFailed -= FailedGame;
         SearchFire.PlanFound -= CheckedFloorPlanHint;
         RoomSmoke.smokeThick -= DuckDownHint;
         ScoringSystem.ScoreReady -= ShowScore;
@@ -157,8 +159,17 @@ public class WristMenu : MonoBehaviour
         winningImg.gameObject.SetActive(true);
 
         // In Self-Guided mode the score will be filled in by ShowScore
-        if (GameSettings.ShowHints || GameSettings.ExtinguisherPractice)
+        if (SimulationStatus.Instance && SimulationStatus.Instance.IsEvacuationScenario)
+            winningTime.text = "SUCCESS\nEvacuated in " + Math.Round(timeWon, 2) + "s";
+        else if (GameSettings.ShowHints || GameSettings.ExtinguisherPractice)
             winningTime.text = Math.Round(timeWon, 2) + "s";
+    }
+
+    private void FailedGame(object sender, float timeFailed)
+    {
+        StopAllCoroutines();
+        if (canvas) canvas.enabled = false;
+        if (hintObject) hintObject.SetActive(false);
     }
 
     private void ShowScore(int score, string details)

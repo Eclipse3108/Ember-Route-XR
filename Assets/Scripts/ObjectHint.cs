@@ -5,10 +5,17 @@ using UnityEngine;
 public class ObjectHint : MonoBehaviour
 {
     [SerializeField] GameObject hintPrefab;
-    
+
+    private void Awake() => HideHint();
+    private void OnEnable() => HideHint();
+
     public void ActivateHint(bool activate)
     {
-        // Never show object highlights in self-guided mode.
-        hintPrefab.SetActive(activate && GameSettings.ShowHints);
+        HideHint();
+    }
+
+    private void HideHint()
+    {
+        if (hintPrefab) hintPrefab.SetActive(false);
     }
 }

@@ -9928,6 +9928,8 @@ MonoBehaviour:
   fireTarget: {fileID: 6527073379331853141, guid: b473a2227eaff3245a97fc209855810f, type: 3}
   extinguishNeeded: 0
   wrongExtinguisher: {fileID: 1992914241}
+  volumetricFirePrefab: {fileID: 5352601780688892538, guid: e268b8025a1a7d145a7bcca7bfa4e7f0, type: 3}
+  volumetricVisualScale: 0.72
 --- !u!1 &8286289967562034152
 GameObject:
   m_ObjectHideFlags: 0

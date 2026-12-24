@@ -1,6 +1,7 @@
 using UnityEngine;
+using System.Collections.Generic;
 
-// Randomizes fire positions for Self-Guided mode.
+// Starts fire at a random discovered combustible prop for evacuation scenarios.
 // Assign the fire prefab (the parent container that holds the Fire component),
 // drop empty GameObjects around the office as spawn points, and set numberOfFires.
 // In Guided / Extinguisher-Practice mode this script does nothing — the
@@ -10,14 +11,70 @@ public class FireSpawner : MonoBehaviour
     [SerializeField] GameObject firePrefab;
     [SerializeField] Transform[] spawnPoints;
     [SerializeField] int numberOfFires = 3;
+    [SerializeField] bool autoDiscoverFuel = true;
+
+    private readonly Dictionary<FireFuel, Fire> fuelFires = new Dictionary<FireFuel, Fire>();
 
     void Awake()
     {
-        // Only randomize in Self-Guided mode (hints off, not practice mode)
-        if (GameSettings.ShowHints || GameSettings.ExtinguisherPractice) return;
+        FireFuel.Ignited += SpawnFuelFire;
+        FireFuel.BurnEnded += EndFuelFire;
+        if (autoDiscoverFuel) FireFuel.AutoDiscoverInScene();
+
+        if (!FindFirstObjectByType<SimulationStatus>())
+            gameObject.AddComponent<SimulationStatus>();
+
+        // Guided and extinguisher-practice modes keep their authored targets.
+        // Only self-guided mode replaces them with random fuel fires.
+        if (GameSettings.ExtinguisherPractice || GameSettings.ShowHints) return;
 
         DisablePreplacedFires();
         SpawnRandomFires();
+    }
+
+    void OnDestroy()
+    {
+        FireFuel.Ignited -= SpawnFuelFire;
+        FireFuel.BurnEnded -= EndFuelFire;
+    }
+
+    void SpawnFuelFire(FireFuel fuel)
+    {
+        if (!fuel || firePrefab == null || fuelFires.ContainsKey(fuel)) return;
+
+        GameObject instance = Instantiate(firePrefab, fuel.WorldIgnitionPoint, Quaternion.identity);
+        Fire fire = instance.GetComponentInChildren<Fire>();
+        if (!fire)
+        {
+            Destroy(instance);
+            Debug.LogWarning("FireSpawner: the fire prefab has no Fire component.");
+            return;
+        }
+
+        fire.SetExtinguishType(fuel.PreferredExtinguisher);
+        fire.BindFuelTarget(fuel);
+
+        bool denseCluster = FireFuel.CountNearbyIgnitable(fuel.WorldCenter, 4.25f, fuel) >= 3;
+        fire.ConfigureDenseFuelCluster(denseCluster);
+        if (denseCluster)
+        {
+            SimulationStatus status = FindFirstObjectByType<SimulationStatus>();
+            if (status)
+            {
+                status.ConfigureEvacuationScenario(true);
+                Transform exit = status.GetNearestExit(fuel.WorldCenter);
+                if (exit) fire.SetEvacuationTarget(exit);
+            }
+        }
+
+        fuelFires[fuel] = fire;
+    }
+
+    void EndFuelFire(FireFuel fuel)
+    {
+        if (!fuel || !fuelFires.TryGetValue(fuel, out Fire fire)) return;
+        fuelFires.Remove(fuel);
+        if (fire) fire.EndFuelFire();
     }
 
     void DisablePreplacedFires()
@@ -33,9 +90,32 @@ public class FireSpawner : MonoBehaviour
 
     void SpawnRandomFires()
     {
-        if (firePrefab == null || spawnPoints == null || spawnPoints.Length == 0)
+        if (firePrefab == null)
         {
-            Debug.LogWarning("FireSpawner: firePrefab or spawnPoints not assigned.");
+            Debug.LogWarning("FireSpawner: firePrefab not assigned.");
+            return;
+        }
+
+        List<FireFuel> fuelCandidates = new List<FireFuel>();
+        IReadOnlyList<FireFuel> discoveredFuels = FireFuel.ActiveFuels;
+        for (int i = 0; i < discoveredFuels.Count; i++)
+        {
+            FireFuel fuel = discoveredFuels[i];
+            if (fuel && fuel.CanIgnite) fuelCandidates.Add(fuel);
+        }
+
+        if (fuelCandidates.Count > 0)
+        {
+            int fireCount = Mathf.Min(numberOfFires, fuelCandidates.Count);
+            int[] chosenFuels = PickRandom(fuelCandidates.Count, fireCount);
+            for (int i = 0; i < chosenFuels.Length; i++)
+                fuelCandidates[chosenFuels[i]].TryIgnite();
+            return;
+        }
+
+        if (spawnPoints == null || spawnPoints.Length == 0)
+        {
+            Debug.LogWarning("FireSpawner: no combustible props or spawn points found.");
             return;
         }
 

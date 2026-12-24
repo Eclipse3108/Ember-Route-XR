@@ -511,7 +511,7 @@
                 {
                     "name": "",
                     "id": "7ccf2851-d348-40b8-a14d-5810c6d84851",
-                    "path": "<XRController>{LeftHand}/start",
+                    "path": "<XRController>{LeftHand}/menu",
                     "interactions": "",
                     "processors": "",
                     "groups": "Generic XR Controller",
