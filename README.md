@@ -1,220 +1,97 @@
-# 🔥 VR Fire Response Training Simulator
+# Ember Route XR
 
-An immersive **Virtual Reality Fire Safety Training Simulator** developed with **Unity** for **Oculus Quest 2**.
+**A Unity-based fire response and evacuation training simulator for Meta Quest 2 and desktop Play Mode.**
 
-The simulator allows users to safely practice fire emergency procedures inside a realistic virtual office environment while improving emergency preparedness and fire extinguisher operation skills.
+Ember Route XR recreates a fire emergency in an indoor environment. Trainees can locate hazards, use fire extinguishers, manage smoke exposure, and reach the marked emergency exit. The project uses Unity's XR Interaction Toolkit and OpenXR for headset builds.
 
-This project was developed as a **Capstone Project**.
+> This is an educational simulation. It is not a substitute for certified fire-safety training or emergency-services guidance.
 
----
+## Features
 
-# 📖 Overview
+- VR support for Meta Quest 2 through OpenXR
+- Desktop Play Mode fallback for development and testing
+- Controller-based XR locomotion and turning
+- XR hand and object interaction, including fire-extinguisher handling
+- Fire, extinguisher-agent, and smoke systems
+- In-simulation task guidance and success/failure outcomes
+- Optional Arduino serial input path for desktop use
 
-Traditional fire safety training often relies on theoretical instruction and limited practical exercises.
+## Controls
 
-This project provides a realistic VR training experience where users learn and practice the correct sequence of actions during a fire emergency.
+### Meta Quest 2
 
-Users are required to:
+- **Left thumbstick:** move
+- **Right thumbstick left/right:** turn
+- **Right thumbstick up/down:** raise or lower the viewpoint for seated play
+- **Grip and trigger:** interact with objects and operate supported interactions
+- **Configured menu button:** toggle the in-game wrist/task interface
 
-- Detect a fire
-- Activate the alarm
-- Call emergency services (102)
-- Retrieve a fire extinguisher
-- Remove the safety pin
-- Extinguish the fire
+Exact interaction prompts can vary by scene and object.
 
-The simulator provides immediate feedback while maintaining a completely safe training environment.
+### Desktop Play Mode
 
----
+- **W/A/S/D:** move
+- **Hold right mouse button and move mouse:** look around
+- **E/Q:** raise or lower the desktop rig
+- **R:** pull the extinguisher pin
+- **Hold Space or Alt:** spray the extinguisher
 
-# ✨ Features
-
-- Immersive VR experience using Oculus Quest 2
-- Realistic office fire scenario
-- Fire and smoke simulation
-- Interactive VR environment
-- Three training modes
-- Performance timer
-- Physical fire extinguisher integration using Arduino
-- Guided learning mode
-- Realistic assessment mode
-
----
-
-# 🎮 Training Modes
-
-## 🧯 Fire Extinguisher Practice
-
-Focused training on extinguisher operation.
-
-This mode integrates a physical Arduino-based extinguisher prototype equipped with:
-
-- Push Button Module (Safety Pin)
-- FSR Pressure Sensor (Trigger)
-
-The extinguisher is attached to the right Oculus controller, allowing real-world movements to control the virtual extinguisher.
-
----
-
-## 🚨 Realistic Mode
-
-A complete fire emergency scenario without guidance.
-
-The trainee is expected to independently:
-
-- Detect the fire
-- Activate the alarm
-- Call emergency services
-- Retrieve the extinguisher
-- Extinguish the fire
-
----
-
-## 📚 Guided Mode
-
-Provides real-time instructions throughout the simulation.
-
-Hints are displayed beside the user's left hand and guide the trainee through each required step.
-
----
-
-# 🛠 Technologies
-
-- Unity
-- C#
-- Oculus Quest 2
-- Oculus Integration SDK
-- Arduino
-- FSR Sensor
-- Push Button Module
-
----
-
-# 🏗 System Architecture
-
-The simulator consists of four main layers:
-
-- VR User Layer
-- VR Application Layer
-- Application Logic Layer
-- Hardware Integration Layer
-
-The hardware layer communicates with Unity to synchronize the physical extinguisher with its virtual counterpart.
-
----
-
-# 📂 Project Structure
-
-```
-Assets/
-│
-├── Scenes/
-│   ├── Main Menu
-│   ├── Instructions
-│   └── Simulation
-│
-├── Scripts/
-│
-├── Prefabs/
-│
-├── Materials/
-│
-├── Audio/
-│
-├── Models/
-│
-└── Particles/
-```
-
----
-
-# ⚙ Hardware
-
-The physical extinguisher prototype consists of:
-
-- Arduino
-- FSR Pressure Sensor
-- Push Button Module
-- Physical extinguisher housing
-
-The Arduino continuously transmits sensor information to Unity, allowing real-world extinguisher interaction inside the VR simulation.
-
----
-
-# 📸 Screenshots
-***********WILL BE ADDED SOON*****************
-## Main Menu
-
-> SOON
-
----
-
-## Instruction Screen
-
-> SOON
-
----
-
-## Fire Simulation
-
-> SOON
-
----
-
-## Guided Mode
-
-> SOON
-
----
-
-## Arduino Fire Extinguisher
-
-> SOON
-
----
-
-# 🚀 Running the Project
+The desktop fallback is intended for editor testing; XR input and tracking require a supported headset runtime.
 
 ## Requirements
 
-- Unity (recommended project version)
-- Oculus Quest 2
-- Oculus Integration SDK
-- Arduino IDE (for Practice Mode)
+- Unity **6000.6.7f1**
+- Android Build Support for Unity, including Android SDK, NDK, and OpenJDK
+- Meta Quest 2 with Developer Mode enabled for USB deployment
+- USB data cable and permission to allow USB debugging on the headset
+- OpenXR and XR Interaction Toolkit packages, included in the project manifest
 
-## Steps
+## Open and run in Unity
 
-1. Clone the repository.
-2. Open the project in Unity.
-3. Connect Oculus Quest 2.
-4. Upload the Arduino sketch (Practice Mode only).
-5. Build and run the application.
+1. Clone this repository:
 
----
+   ```bash
+   git clone https://github.com/Eclipse3108/Ember-Route-XR.git
+   ```
 
-# 🔮 Future Improvements
+2. In Unity Hub, open the cloned project with Unity **6000.6.7f1**.
+3. Allow Unity to finish importing assets and compiling scripts.
+4. For desktop testing, open `Assets/Scenes/mainScene.unity` and enter Play Mode.
 
-- Additional fire scenarios
-- Multiplayer training
-- Performance scoring system
-- User profiles
-- Database integration
-- Cloud synchronization
-- Voice interaction
-- Adaptive training difficulty
+The current build settings enable `Assets/Scenes/mainScene.unity` as the build entry scene.
 
----
+## Build and run on Meta Quest 2
 
-# 👥 Authors
+1. Connect the Quest 2 by USB, put on the headset, and accept the USB debugging prompt if it appears.
+2. In Unity, open **File → Build Profiles** and select **Android**.
+3. In **Project Settings → XR Plug-in Management → Android**, enable **OpenXR**. Keep the OpenXR interaction profile configured for Oculus Touch controllers.
+4. Confirm that `Assets/Scenes/mainScene.unity` is enabled in the build scene list.
+5. Select the Quest 2 under **Run Device**, then choose **Build And Run**.
+6. If Unity installs the app but does not launch it, open the installed app from the headset's Library.
 
-This project was developed as a joint Capstone Project.
+## Arduino input
 
-**Developed by:**
+`ArduinoInputHandler` contains a serial input path for non-Android builds. The script explicitly disables this serial path on Android, so a Quest 2 build does not connect to the Arduino through this component. Desktop serial use requires a configured port and compatible hardware/firmware.
 
-- Sa (Scylla aka Le Vu)
+## Project layout
 
----
+```text
+Assets/
+├── Scenes/       Unity scenes; mainScene.unity is the enabled build scene
+├── Scripts/      Simulation, interaction, fire, smoke, and XR logic
+├── Prefabs/      Reusable scene objects and interactables
+├── Settings/     Render pipeline and project assets
+└── XR/           XR configuration assets
+Packages/         Unity package manifest and lock file
+ProjectSettings/  Unity editor, build, and XR project settings
+```
 
-# 📄 License
+## Troubleshooting
 
-This project was developed for academic purposes as part of a Computer Science Capstone Project.
+- **Headset not listed as a run device:** check the USB cable, Developer Mode, and the USB debugging prompt; then refresh the Run Device list.
+- **Black screen after launch:** verify that OpenXR is enabled for Android and that the enabled build scene is present in Build Profiles. Check Unity and Android Logcat for startup errors.
+- **Controllers or interactions unavailable:** verify tracking in the Quest home environment, then check the OpenXR Oculus Touch interaction profile and the scene's XR Origin and interactors.
+
+## License
+
+No open-source license is currently included. Contact the project owner before redistributing or reusing the project.
